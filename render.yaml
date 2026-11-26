@@ -1,0 +1,17 @@
+# Render Blueprint — one-click deploy of the 7naka Tube download server.
+# In the Render dashboard: New -> Blueprint -> paste the repo URL that
+# contains this file (server/render.yaml). Render reads it and creates
+# the service on the FREE plan. No credit card needed.
+services:
+  - type: web
+    name: 7naka-tube-server
+    plan: free
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    healthCheckPath: /health
+    envVars:
+      - key: NAKA_TOKEN
+        generateValue: true
+      - key: FILE_TTL_HOURS
+        value: "1"
